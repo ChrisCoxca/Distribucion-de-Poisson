@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torre de Control — Distribución de Poisson</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="ct-wrap">
+  <h1 class="sr-only">Dashboard interactivo de distribución de Poisson para llegadas de aviones en un aeropuerto</h1>
+
+  <header class="ct-header">
+    <div class="ct-title">✈ Torre de Control — Distribución de Poisson</div>
+    <div class="ct-sub">Aeropuerto · Proceso estocástico · Simulación en tiempo real</div>
+  </header>
+
+  <!-- Sliders -->
+  <div class="ct-grid">
+    <div class="glass">
+      <div class="ctrl-label">Tasa λ (aviones/hora)</div>
+      <div class="ctrl-row">
+        <input type="range" id="sl-lambda" min="1" max="20" step="1" value="6" />
+        <span class="ctrl-val" id="lbl-lambda">6</span>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="ctrl-label">Tiempo t (horas)</div>
+      <div class="ctrl-row">
+        <input type="range" id="sl-t" min="1" max="8" step="1" value="1" />
+        <span class="ctrl-val" id="lbl-t">1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Métricas principales -->
+  <div class="ct-grid-3">
+    <div class="glass-g">
+      <div class="metric-label">P(X = 4) · t=1h</div>
+      <div class="metric-val" id="m1">—</div>
+      <div class="metric-sub" id="m1s">μ = λ·1</div>
+    </div>
+    <div class="glass-g">
+      <div class="metric-label">P(X ≥ 4) · t=1h</div>
+      <div class="metric-val" id="m2">—</div>
+      <div class="metric-sub" id="m2s">1 − P(X≤3)</div>
+    </div>
+    <div class="glass-a">
+      <div class="metric-label">P(X ≥ 51) · t=8h</div>
+      <div class="metric-val" id="m3">—</div>
+      <div class="metric-sub" id="m3s">μ = λ·8</div>
+    </div>
+  </div>
+
+  <!-- Gráfica + Radar -->
+  <div class="ct-grid">
+    <div class="glass">
+      <div class="section-label">Distribución de Poisson — P(X=x)</div>
+      <div class="chart-wrap">
+        <canvas id="pChart" role="img" aria-label="Distribución de probabilidad de Poisson para el valor mu actual">
+          Distribución de Poisson.
+        </canvas>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="section-label">Radar — Aeropuerto</div>
+      <div class="radar-wrap">
+        <canvas id="rdrCanvas" class="radar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalle + Fórmula -->
+  <div class="ct-grid">
+    <div class="glass">
+      <div class="section-label">Resultados detallados</div>
+      <div id="detail-rows"></div>
+    </div>
+    <div class="glass">
+      <div class="section-label">Fórmula de Poisson</div>
+      <div class="formula-box">
+        <div class="formula-text">Probabilidad puntual:</div>
+        <div class="formula-eq">P(X=x) = e⁻μ · μˣ / x!</div>
+        <div class="formula-text" style="margin-top:10px">
+          donde <span class="formula-eq">μ = λ · t</span>
+        </div>
+        <div class="formula-text" style="margin-top:10px">Probabilidad acumulada:</div>
+        <div class="formula-eq">P(X≥k) = 1 − Σ P(X=i) para i=0..k-1</div>
+        <div class="formula-text" style="margin-top:10px">
+          μ actual: <span class="mu-pill" id="mu-val">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leyenda manual (fuera del canvas) -->
+<div class="legend-row">
+  <span class="leg-item">
+    <span class="leg-box" style="background:#378add;"></span>
+    P(X=x) — distribución completa
+  </span>
+  <span class="leg-item">
+    <span class="leg-box" style="background:#3b6d11;"></span>
+    P(X≥4) — zona resaltada
+  </span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
